@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     AndroidManifest.xml
+     ============================================================ -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ===================== 权限 ===================== -->
+
+    <!-- 悬浮窗：无极调节面板必须，也是 Android 10+ 允许后台启动 Activity 的豁免条件 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- 前台服务：悬浮窗要活在被切走后，必须挂前台服务，否则进程会被回收 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Android 14+ 前台服务必须声明类型，这里用 specialUse -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Android 13+ 前台服务通知需要运行时权限 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- 震动反馈（切换字号成功时的轻震动） -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FontScale.App">
+
+        <!-- ========== 主界面 ========== -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- 桌面长按图标的快捷方式：直接切日常/背单词字号 -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- ========== 使用说明页 ========== -->
+        <activity
+            android:name=".HelpActivity"
+            android:exported="false"
+            android:label="@string/help_title" />
+
+        <!-- ==========================================================
+             长按磁贴的「跳板 Activity」——本工程最关键的兼容技巧：
+
+             · 系统处理「长按磁贴」的唯一官方途径，就是去启动声明了
+               android.service.quicksettings.action.QS_TILE_PREFERENCES
+               的 Activity（TileService 的公开 API 里并没有 onLongClick()）。
+               所以这里声明一个「透明无界面」的 Activity，它被拉起后
+               立刻弹悬浮窗并退出 → 用户感知就是"长按磁贴弹窗"。
+             · 该机制在 Android 7 ~ 15（含澎湃 OS）全版本通用，无需分支。
+
+             必须满足：透明主题 + noHistory + taskAffinity 置空，
+             否则会在最近任务里闪一下。
+             ========================================================== -->
+        <activity
+            android:name=".OverlayLauncherActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.FontScale.Transparent">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+        </activity>
+
+        <!-- ========== 通知栏磁贴服务 ========== -->
+        <!--
+            android:permission 是 BIND_QUICK_SETTINGS_TILE（不是 uses-permission！）
+            android:exported 必须 true，系统才能绑定
+        -->
+        <service
+            android:name=".FontScaleTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_font_scale"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- ========== 无极调节悬浮窗（前台服务） ========== -->
+        <service
+            android:name=".FontScaleFloatingService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <!-- Android 14+ 要求 specialUse 类型必须给出子类型说明，否则启动即崩 -->
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="font_scale_overlay_control" />
+        </service>
+
+        <!-- ========== 通知里的「日常 / 背单词」快捷按钮接收器 ========== -->
+        <!-- exported=false：只有本应用发出的 PendingIntent 能触发 -->
+        <receiver
+            android:name=".QuickActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.fufu.fontscaletile.action.NOTIFY_DAILY" />
+                <action android:name="com.fufu.fontscaletile.action.NOTIFY_RECITE" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  桌面长按应用图标的快捷方式：不用进应用就能直接切字号。
+  对应 MainActivity 里处理的 ACTION_APPLY_DAILY / ACTION_APPLY_RECITE。
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_font_scale"
+        android:shortcutId="apply_daily"
+        android:shortcutLongLabel="@string/shortcut_daily_long"
+        android:shortcutShortLabel="@string/shortcut_daily_short">
+        <intent
+            android:action="com.fufu.fontscaletile.action.APPLY_DAILY"
+            android:targetClass="com.fufu.fontscaletile.MainActivity"
+            android:targetPackage="com.fufu.fontscaletile" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_font_scale"
+        android:shortcutId="apply_recite"
+        android:shortcutLongLabel="@string/shortcut_recite_long"
+        android:shortcutShortLabel="@string/shortcut_recite_short">
+        <intent
+            android:action="com.fufu.fontscaletile.action.APPLY_RECITE"
+            android:targetClass="com.fufu.fontscaletile.MainActivity"
+            android:targetPackage="com.fufu.fontscaletile" />
+    </shortcut>
+
+</shortcuts>

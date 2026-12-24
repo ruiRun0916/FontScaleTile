@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 启动图标背景：MIUI 蓝（取自 Miuix lightColorScheme 的 primary #3482FF） -->
+    <color name="ic_launcher_background">#3482FF</color>
+</resources>

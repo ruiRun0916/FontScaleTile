@@ -1,0 +1,8 @@
+// 根工程：只声明插件版本，不引入任何实现依赖
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+    // 【实验工程】为了能用 Miuix（要求 Kotlin 2.x），Kotlin 1.9.24 -> 2.0.21
+    id 'org.jetbrains.kotlin.android' version '2.0.21' apply false
+    // Kotlin 2.0+ 起 Compose 编译器是独立插件，必须显式声明
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.0.21' apply false
+}

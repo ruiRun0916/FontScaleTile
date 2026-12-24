@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">字号磁贴</string>
+    <string name="tile_label">字号</string>
+    <string name="help_title">使用说明</string>
+
+    <!-- 桌面快捷方式 -->
+    <string name="shortcut_daily_short">日常字号</string>
+    <string name="shortcut_daily_long">切换到日常字号</string>
+    <string name="shortcut_recite_short">背单词</string>
+    <string name="shortcut_recite_long">切换到背单词字号</string>
+</resources>

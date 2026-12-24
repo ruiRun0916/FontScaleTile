@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     3. 磁贴图标：res/drawable/ic_font_scale.xml
+     24x24dp / viewport 24x24，纯白 #FFFFFFFF
+     QS 磁贴图标会被系统按状态着色，所以这里只需要「白色剪影」，
+     不要加渐变色或多色，否则激活态染色会脏。
+     ============================================================ -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 一个「大 A + 小 A」的字号图标（等价于 Material format_size） -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M9,4v3h5v12h3V7h5V4H9zM3,9v3h3v9h3v-9h3V9H3z" />
+</vector>
